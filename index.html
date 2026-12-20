@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#166534">
+  <title>Nexa</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="login" class="panel">
+      <img class="brand-logo" src="./nexa-logo.png" alt="Nexa logo">
+      <h1>Nexa</h1>
+      <p class="muted">Your Private Space</p>
+      <form id="loginForm">
+        <label>Email<input id="email" type="email" autocomplete="username" required placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+        <button type="submit" id="loginBtn">Login</button>
+      </form>
+      <p id="loginError" class="error" role="alert"></p>
+    </section>
+
+    <section id="chat" class="chat hidden">
+      <header>
+        <img class="header-logo" src="./nexa-logo.png" alt="">
+        <div class="headtext"><strong>Nexa</strong><small id="status">Your Private Space</small></div>
+        <button id="logoutBtn" class="secondary small">Logout</button>
+      </header>
+      <div id="messages" class="messages"><p class="muted center">Loading messages…</p></div>
+      <form id="sendForm" class="composer">
+        <label class="attach" title="Send photo">＋<input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <input id="messageInput" type="text" maxlength="4000" placeholder="Message…" autocomplete="off">
+        <button type="submit" aria-label="Send">➤</button>
+      </form>
+      <p id="chatError" class="error chaterror" role="alert"></p>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
